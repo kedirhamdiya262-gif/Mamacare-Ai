@@ -1,3 +1,250 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaCare AI 3.0</title>
+<style>
+* {box-sizing:border-box;}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff5f7;
+ color:#34483d;
+}
+header {
+ background:#dcebdd;
+ padding:30px 15px;
+ text-align:center;
+ border-radius:0 0 30px 30px;
+}
+h1 {color:#37634b;}
+main {
+ max-width:550px;
+ margin:auto;
+ padding:20px;
+}
+button,select {
+ width:100%;
+ padding:17px;
+ margin:8px 0;
+ border:1px solid #dedede;
+ border-radius:16px;
+ background:white;
+ color:#34483d;
+ font-size:17px;
+}
+button {cursor:pointer;}
+.emergency {
+ background:#ffe0e0;
+ color:#a32424;
+}
+#answer {
+ background:white;
+ padding:20px;
+ margin-top:15px;
+ border-radius:15px;
+ line-height:1.7;
+}
+footer {
+ text-align:center;
+ padding:20px;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div style="font-size:50px">🌸</div>
+<h1>MamaCare AI</h1>
+<p id="tagline"></p>
+<small id="version"></small>
+</header>
+
+<main>
+<h2 id="welcome"></h2>
+<label for="language" id="choose"></label>
+
+<select id="language">
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+<option value="om">Afaan Oromoo</option>
+<option value="ar">العربية</option>
+<option value="si">සිංහල</option>
+</select>
+
+<button id="b0"></button>
+<button id="b1"></button>
+<button id="b2"></button>
+<button id="b3" class="emergency"></button>
+<button id="b4"></button>
+
+<div id="answer" aria-live="polite"></div>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+const data = {
+en: {
+tagline:"Supporting mothers, nurturing babies.",
+version:"Version 3.0 | Educational Demo",
+welcome:"Welcome, Mama 💗",
+choose:"Choose your language",
+buttons:[
+"🤰 Pregnancy Care",
+"🤱 Breastfeeding",
+"👶 Newborn Care",
+"🚨 Emergency Warning Signs",
+"💬 Ask MamaCare AI"
+],
+start:"Choose a topic to get started.",
+answers:[
+"Attend regular antenatal appointments. Eat nutritious food and follow your midwife's advice.",
+"Breastfeed your newborn on demand, usually 8–12 times in 24 hours.",
+"Keep your baby warm and place your baby on their back to sleep on a firm, flat surface.",
+"Seek emergency care immediately for heavy bleeding, seizures, severe breathing difficulty, or a baby under 3 months with a temperature of 38°C or higher, difficulty waking, breathing problems or refusal to feed.",
+"AI chat is not connected yet. Please contact a healthcare professional for medical questions."
+],
+footer:"Educational prototype only. Not a substitute for medical care. Do not enter personal medical information."
+},
+
+am: {
+tagline:"እናቶችን መደገፍ፣ ሕፃናትን መንከባከብ።",
+version:"ስሪት 3.0 | የትምህርት ሙከራ",
+welcome:"እንኳን ደህና መጡ እናቴ 💗",
+choose:"ቋንቋ ይምረጡ",
+buttons:[
+"🤰 የእርግዝና እንክብካቤ",
+"🤱 ጡት ማጥባት",
+"👶 የአራስ እንክብካቤ",
+"🚨 የአደጋ ምልክቶች",
+"💬 MamaCare AI ይጠይቁ"
+],
+start:"ለመጀመር ርዕስ ይምረጡ።",
+answers:[
+"መደበኛ የእርግዝና ክትትል ያድርጉ። ገንቢ ምግብ ይመገቡ።",
+"ሕፃኑ በፈለገ ጊዜ ጡት ያጥቡ። በ24 ሰዓት ከ8 እስከ 12 ጊዜ።",
+"ሕፃኑን ሞቅ አድርገው ይጠብቁ። በጀርባው በጠንካራና ጠፍጣፋ ቦታ ያስተኙ።",
+"ከፍተኛ ደም መፍሰስ፣ መንቀጥቀጥ፣ ከባድ የመተንፈስ ችግር፣ ወይም ከ3 ወር በታች ያለ ሕፃን 38°C ወይም ከዚያ በላይ ትኩሳት፣ ለመንቃት መቸገር፣ የመተንፈስ ችግር ወይም መመገብ አለመፈለግ ካለበት ወዲያውኑ የድንገተኛ ሕክምና እርዳታ ያግኙ።",
+"የAI ውይይት ገና አልተገናኘም። የጤና ባለሙያ ያማክሩ።"
+],
+footer:"ለትምህርት ሙከራ ብቻ። ሕክምናን አይተካም። የግል የጤና መረጃ አያስገቡ።"
+},
+
+om: {
+tagline:"Haadholii deeggaruu, daa'imman kunuunsuu.",
+version:"Fooyya'iinsa 3.0 | Yaalii barnootaa",
+welcome:"Baga nagaan dhuftan, Haadha 💗",
+choose:"Afaan keessan filadhaa",
+buttons:[
+"🤰 Kunuunsa ulfaa",
+"🤱 Harma hoosisuu",
+"👶 Kunuunsa daa'ima haaraa",
+"🚨 Mallattoolee balaa",
+"💬 MamaCare AI gaafadhaa"
+],
+start:"Jalqabuuf mata duree filadhaa.",
+answers:[
+"Yeroo ulfaa hordoffii fayyaa idilee godhaa. Nyaata madaalawaa nyaadhaa.",
+"Daa'imni yeroo barbaadu harma hoosisaa. Sa'aatii 24 keessatti yeroo 8 hanga 12.",
+"Daa'ima keessan ho'aa taasisaa. Bakka diriiraa fi jabaataa irratti dugdaan ciibsaa.",
+"Dhiigni baay'een yoo dhangala'e, qaamni yoo hollate, hafuura baafachuun yoo baay'ee rakkate, yookaan daa'imni ji'a 3 gadi ta'e ho'a 38°C fi isaa ol qabaate, dammaquu dadhabe, hafuura baafachuu rakkate yookaan nyaachuu dide, battalumatti tajaajila fayyaa hatattamaa barbaadaa.",
+"AI ammaaf hin hojjetu. Gaaffii fayyaatiif ogeessa fayyaa mariisisaa."
+],
+footer:"Yaalii barnootaa qofa. Tajaajila fayyaa hin bakka bu'u. Odeeffannoo fayyaa dhuunfaa hin galchinaa."
+},
+
+ar: {
+tagline:"ندعم الأمهات ونرعى الأطفال.",
+version:"الإصدار 3.0 | نموذج تعليمي",
+welcome:"أهلاً بكِ يا أمي 💗",
+choose:"اختاري لغتك",
+buttons:[
+"🤰 رعاية الحمل",
+"🤱 الرضاعة الطبيعية",
+"👶 رعاية حديثي الولادة",
+"🚨 علامات الخطر",
+"💬 اسألي MamaCare AI"
+],
+start:"اختاري موضوعاً للبدء.",
+answers:[
+"احرصي على متابعة الحمل بانتظام وتناول غذاء متوازن واتباع إرشادات القابلة.",
+"أرضعي طفلك عند الطلب، عادة من 8 إلى 12 مرة خلال 24 ساعة.",
+"حافظي على دفء طفلك وضعيه على ظهره للنوم على سطح ثابت ومستوٍ.",
+"اطلبي الرعاية الطبية الطارئة فوراً عند حدوث نزيف شديد أو تشنجات أو صعوبة شديدة في التنفس، أو إذا كان عمر الطفل أقل من ثلاثة أشهر وحرارته 38 درجة مئوية أو أكثر، أو يصعب إيقاظه، أو يعاني من صعوبة التنفس أو يرفض الرضاعة.",
+"لم يتم ربط المحادثة بالذكاء الاصطناعي بعد. استشيري مختصاً صحياً للأسئلة الطبية."
+],
+footer:"نموذج تعليمي فقط. لا يغني عن الرعاية الطبية. لا تدخلي معلومات صحية شخصية."
+},
+
+si: {
+tagline:"මව්වරුන්ට සහාය වෙමින් බිළිඳුන් රැකබලා ගැනීම.",
+version:"3.0 අනුවාදය | අධ්‍යාපනික ආදර්ශය",
+welcome:"සාදරයෙන් පිළිගනිමු අම්මේ 💗",
+choose:"ඔබේ භාෂාව තෝරන්න",
+buttons:[
+"🤰 ගර්භණී සත්කාර",
+"🤱 මව්කිරි දීම",
+"👶 අලුත උපන් බිළිඳු සත්කාර",
+"🚨 අනතුරු සංඥා",
+"💬 MamaCare AI වෙතින් අසන්න"
+],
+start:"ආරම්භ කිරීමට මාතෘකාවක් තෝරන්න.",
+answers:[
+"නිතිපතා ගර්භණී සායනවලට සහභාගී වන්න. පෝෂ්‍යදායී ආහාර ගන්න.",
+"බිළිඳාට අවශ්‍ය විට මව්කිරි දෙන්න. සාමාන්‍යයෙන් පැය 24කදී වාර 8 සිට 12 දක්වා.",
+"බිළිඳා උණුසුම්ව තබන්න. තද සහ පැතලි මතුපිටක පිටුපසට හරවා නිදිකරවන්න.",
+"අධික රුධිර වහනය, වලිප්පුව හෝ දැඩි හුස්ම ගැනීමේ අපහසුතාව ඇති විට වහාම හදිසි වෛද්‍ය ප්‍රතිකාර ලබාගන්න. මාස 3ට අඩු බිළිඳෙකුට 38°C හෝ වැඩි උණක්, අවදි කිරීමට අපහසුතාවක්, හුස්ම ගැනීමේ අපහසුතාවක් හෝ කිරි බීම ප්‍රතික්ෂේප කිරීමක් තිබේ නම් වහාම හදිසි ප්‍රතිකාර ලබාගන්න.",
+"AI සංවාදය තවම සම්බන්ධ කර නැත. වෛද්‍ය ප්‍රශ්න සඳහා සෞඛ්‍ය වෘත්තිකයෙකු අමතන්න."
+],
+footer:"අධ්‍යාපනික ආදර්ශයක් පමණි. වෛද්‍ය ප්‍රතිකාර සඳහා ආදේශකයක් නොවේ. පෞද්ගලික සෞඛ්‍ය තොරතුරු ඇතුළත් නොකරන්න."
+}
+};
+
+const language = document.getElementById("language");
+let selectedTopic = null;
+
+function updateLanguage() {
+ const lang = language.value;
+ const t = data[lang];
+
+ document.documentElement.lang = lang;
+ document.documentElement.dir =
+ lang === "ar" ? "rtl" : "ltr";
+
+ ["tagline","version","welcome","choose","footer"]
+ .forEach(function(id) {
+ document.getElementById(id).textContent = t[id];
+ });
+
+ t.buttons.forEach(function(label,i) {
+ document.getElementById("b"+i).textContent = label;
+ });
+
+ document.getElementById("answer").textContent =
+ selectedTopic === null
+ ? t.start
+ : t.answers[selectedTopic];
+}
+
+for(let i=0;i<5;i++){
+ document.getElementById("b"+i")
+ .addEventListener("click",function(){
+ selectedTopic=i;
+ updateLanguage();
+ document.getElementById("answer")
+ .scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+}
+
+language.addEventListener("change",updateLanguage);
+updateLanguage();
+</script>
+</body>
+</html>
   
 <!DOCTYPE html>
 <html lang="en">
