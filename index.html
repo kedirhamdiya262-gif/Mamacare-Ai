@@ -1,0 +1,117 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaCare AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff5f7;
+  color: #34483d;
+}
+header {
+  background: #dcebdd;
+  padding: 30px 15px;
+  text-align: center;
+  border-radius: 0 0 30px 30px;
+}
+h1 { color: #37634b; }
+main {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+button, select {
+  width: 100%;
+  padding: 16px;
+  margin: 7px 0;
+  border: 1px solid #e4d6db;
+  border-radius: 15px;
+  background: white;
+  color: #34483d;
+  font-size: 16px;
+}
+button { cursor: pointer; }
+.emergency {
+  background: #ffe0e0;
+  color: #a32424;
+}
+#answer {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:55px">🌸</div>
+  <h1>MamaCare AI</h1>
+  <p>Supporting mothers, nurturing babies.</p>
+  <small>Demonstration prototype</small>
+</header>
+<main>
+<h2>Welcome, Mama 💗</h2>
+<p>Choose your language</p>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+<option value="om">Afaan Oromoo</option>
+</select>
+
+<button onclick="showTopic(0)">🤰 Pregnancy Care</button>
+<button onclick="showTopic(1)">🤱 Breastfeeding</button>
+<button onclick="showTopic(2)">👶 Newborn Care</button>
+<button class="emergency" onclick="showTopic(3)">🚨 Emergency Warning Signs</button>
+<button onclick="showTopic(4)">💬 Ask MamaCare AI</button>
+
+<div id="answer" role="status">
+Choose a topic to get started.
+</div>
+</main>
+<footer>
+Educational prototype only. Not a substitute for medical care. Do not enter personal medical information.
+</footer>
+<script>
+const topics = {
+en: [
+"Attend regular antenatal appointments with your healthcare provider.",
+"Breastfeed your newborn frequently, usually 8–12 times in 24 hours.",
+"Keep your baby warm and attend newborn health appointments.",
+"Seek emergency medical care for heavy bleeding, difficulty breathing, seizures, or a baby under 3 months with a temperature of 38°C or higher.",
+"The AI chat is not connected yet. This is a demonstration."
+],
+am: [
+"የእርግዝና ክትትል ያድርጉ።",
+"ሕፃንዎን በተደጋጋሚ ጡት ያጥቡ።",
+"ሕፃንዎን ሞቅ አድርገው ይጠብቁ።",
+"አስቸኳይ የጤና ችግር ካለ ወዲያውኑ ሕክምና ያግኙ።",
+"የ AI ውይይት ገና አልተገናኘም።"
+],
+om: [
+"Yeroo ulfaa hordoffii fayyaa godhaa.",
+"Daa'ima keessan yeroo baay'ee harma hoosisaa.",
+"Daa'ima keessan ho'aa taasisaa.",
+"Rakkoon fayyaa hatattamaa yoo jiraate, battalumatti yaala argadhaa.",
+"AI ammaaf hin hojjetu. Kun yaalii qofa."
+]
+};
+function showTopic(i) {
+ const lang = document.getElementById("language").value;
+ document.getElementById("answer").textContent = topics[lang][i];
+}
+function changeLanguage() {
+ document.getElementById("answer").textContent = "";
+}
+</script>
+</body>
+</html>
