@@ -209,7 +209,7 @@ let selectedTopic = null;
 
 function updateLanguage() {
  const lang = language.value;
- const t = data[lang];
+ const t = data[lang] || data.en;
 
  document.documentElement.lang = lang;
  document.documentElement.dir =
